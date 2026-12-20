@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أكاديمية النور المبين لتحفيظ القرآن الكريم</title>
+<meta name="description" content="أكاديمية النور المبين لتحفيظ القرآن الكريم وتجويده لجميع الأعمار، على أيدي معلمين مجازين، مع متابعة فردية ومراجعة مستمرة حتى الإتقان.">
+<meta name="theme-color" content="#0b5d3b">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+      colors: {
+        brand: { 50:'#effaf4', 100:'#d7f2e3', 200:'#b0e4c9', 300:'#7ecfa9', 400:'#4ab585', 500:'#279a69', 600:'#177c52', 700:'#0f6643', 800:'#0b5d3b', 900:'#07422a', 950:'#042a1b' },
+        gold:  { 50:'#fcf8ec', 100:'#f7eccb', 200:'#efd998', 300:'#e4c065', 400:'#d6a944', 500:'#c9a24b', 600:'#a98131', 700:'#85632a' },
+        cream: '#fbf8f0'
+      }
+    }
+  }
+}
+</script>
+<style>
+  .mode-btn{color:#0b5d3b}
+  .mode-btn.on{background:#0b5d3b;color:#fff;box-shadow:0 6px 16px -6px rgba(11,93,59,.5)}
+  body { font-family: 'Cairo', sans-serif; background:#fffdf8; color:#1d2b25; }
+  .pattern {
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(201,162,75,.18) 0 2px, transparent 3px),
+      radial-gradient(circle at 70% 60%, rgba(201,162,75,.14) 0 2px, transparent 3px);
+    background-size: 46px 46px, 62px 62px;
+  }
+  .geo {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c9a24b' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M40 4l9 18 19-6-6 19 18 9-18 9 6 19-19-6-9 18-9-18-19 6 6-19-18-9 18-9-6-19 19 6z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .reveal { opacity:0; transform: translateY(22px); transition: all .7s cubic-bezier(.2,.7,.2,1); }
+  .reveal.show { opacity:1; transform:none; }
+  .nav-link.active { color:#0b5d3b; }
+  .nav-link.active::after { transform: scaleX(1); }
+  .nav-link::after { content:''; position:absolute; inset-inline:0; bottom:-14px; height:3px; border-radius:3px; background:linear-gradient(90deg,#c9a24b,#e4c065); transform:scaleX(0); transition:.3s; }
+  .card-hover { transition: transform .3s, box-shadow .3s; }
+  .card-hover:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -18px rgba(11,93,59,.35); }
+  section[id] { scroll-margin-top: 90px; }
+  @keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .floaty { animation: floaty 5s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce){ .floaty{animation:none} .reveal{transition:none} html{scroll-behavior:auto} }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ============ الشريط العلوي ============ -->
+<div class="bg-brand-900 text-white text-sm">
+  <div class="max-w-7xl mx-auto px-4 h-11 flex items-center justify-between gap-3">
+    <a href="#contact" data-register class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-brand-950 font-bold rounded-full px-4 py-1 transition">
+      سجّل الآن
+    </a>
+    <a href="tel:+249968318215" class="inline-flex items-center gap-2 hover:text-gold-300 transition" dir="ltr">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.3a1 1 0 01.95.68l1.2 3.6a1 1 0 01-.5 1.2l-1.6.9a11 11 0 005.3 5.3l.9-1.6a1 1 0 011.2-.5l3.6 1.2a1 1 0 01.68.95V19a2 2 0 01-2 2A16 16 0 013 5z"/></svg>
+      <span>+249 96 831 8215</span>
+    </a>
+  </div>
+</div>
+
+<!-- ============ الهيدر ============ -->
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-gold-100 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between gap-4">
+    <a href="#home" class="flex items-center gap-3 shrink-0">
+      <img src="logo.png" alt="شعار أكاديمية النور المبين" class="h-14 w-14 object-contain">
+      <div class="leading-tight hidden sm:block">
+        <div class="font-extrabold text-brand-800 text-lg">أكاديمية النور المبين</div>
+        <div class="text-xs text-gold-600 font-semibold">لتحفيظ القرآن الكريم</div>
+      </div>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-7 font-semibold text-slate-600" aria-label="القائمة الرئيسية">
+      <a href="#home" class="nav-link relative hover:text-brand-800 transition">الرئيسية</a>
+      <a href="#about" class="nav-link relative hover:text-brand-800 transition">عن الأكاديمية</a>
+      <a href="#stages" class="nav-link relative hover:text-brand-800 transition">المراحل الدراسية</a>
+      <a href="#why" class="nav-link relative hover:text-brand-800 transition">لماذا النور المبين</a>
+      <a href="#news" class="nav-link relative hover:text-brand-800 transition">الأخبار والأنشطة</a>
+      <a href="#contact" class="nav-link relative hover:text-brand-800 transition">التسجيل والقبول</a>
+      <a href="#contact" class="nav-link relative hover:text-brand-800 transition">اتصل بنا</a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="#contact" data-register class="hidden sm:inline-flex bg-brand-800 hover:bg-brand-700 text-white font-bold rounded-xl px-5 py-2.5 transition shadow">التسجيل والقبول</a>
+      <button id="menuBtn" class="lg:hidden p-2 rounded-lg border border-gold-200 text-brand-800" aria-label="القائمة" aria-expanded="false">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-gold-100 bg-white">
+    <div class="px-4 py-3 flex flex-col font-semibold text-slate-700">
+      <a href="#home" class="py-3 border-b border-slate-100">الرئيسية</a>
+      <a href="#about" class="py-3 border-b border-slate-100">عن الأكاديمية</a>
+      <a href="#stages" class="py-3 border-b border-slate-100">المراحل الدراسية</a>
+      <a href="#why" class="py-3 border-b border-slate-100">لماذا النور المبين</a>
+      <a href="#news" class="py-3 border-b border-slate-100">الأخبار والأنشطة</a>
+      <a href="#contact" class="py-3 border-b border-slate-100">التسجيل والقبول</a>
+      <a href="#contact" class="py-3">اتصل بنا</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ البانر الرئيسي ============ -->
+<section id="home" class="relative overflow-hidden bg-gradient-to-b from-cream to-white">
+  <div class="absolute inset-0 geo opacity-70 pointer-events-none"></div>
+  <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-brand-100/70 blur-3xl"></div>
+  <div class="absolute -bottom-24 -right-20 w-96 h-96 rounded-full bg-gold-100/80 blur-3xl"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 py-14 lg:py-20 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="reveal">
+      <span class="inline-flex items-center gap-2 bg-gold-50 border border-gold-200 text-gold-700 font-bold text-sm rounded-full px-4 py-1.5">
+        <span class="w-2 h-2 rounded-full bg-gold-500"></span> التسجيل مفتوح لجميع الأعمار
+      </span>
+      <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.35] text-brand-800">
+        نُعدّ جيلاً <br class="hidden sm:block"><span class="text-transparent bg-clip-text bg-gradient-to-l from-gold-500 to-gold-600">حافظاً لكتاب الله</span>
+      </h1>
+      <p class="mt-5 text-lg text-slate-600 leading-loose max-w-xl">
+        صرحٌ قرآنيٌّ لتحفيظ القرآن الكريم وتجويده لجميع الأعمار، على أيدي معلمين مجازين، مع متابعة فردية ومراجعة مستمرة حتى الإتقان.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#contact" data-register class="bg-gold-500 hover:bg-gold-400 text-brand-950 font-extrabold rounded-xl px-7 py-3.5 shadow-lg shadow-gold-500/30 transition">سجّل الآن</a>
+        <a href="#about" class="border-2 border-brand-800 text-brand-800 hover:bg-brand-800 hover:text-white font-bold rounded-xl px-7 py-3.5 transition">تعرّف على الأكاديمية</a>
+      </div>
+      <div class="mt-8 flex flex-wrap gap-3 text-sm font-semibold text-brand-800">
+        <span class="inline-flex items-center gap-2 bg-white border border-brand-100 rounded-full px-4 py-2 shadow-sm"><span data-icon="check" class="w-4 h-4 text-gold-600"></span> معلمون مجازون</span>
+        <span class="inline-flex items-center gap-2 bg-white border border-brand-100 rounded-full px-4 py-2 shadow-sm"><span data-icon="check" class="w-4 h-4 text-gold-600"></span> متابعة فردية</span>
+        <span class="inline-flex items-center gap-2 bg-white border border-brand-100 rounded-full px-4 py-2 shadow-sm"><span data-icon="check" class="w-4 h-4 text-gold-600"></span> مراجعة مستمرة</span>
+      </div>
+    </div>
+
+    <!-- رسم الهوية -->
+    <div class="reveal relative flex justify-center">
+      <div class="relative w-full max-w-md aspect-square rounded-[2rem] bg-white border border-gold-200 shadow-2xl shadow-brand-900/20 grid place-items-center p-4 overflow-hidden">
+        <div class="absolute inset-0 geo opacity-60"></div>
+        <img src="logo.png" alt="شعار أكاديمية النور المبين لتحفيظ القرآن الكريم" class="relative w-full h-full object-contain">
+      </div>
+      <div class="absolute -bottom-5 right-2 sm:-right-4 bg-white rounded-2xl shadow-xl border border-gold-100 px-5 py-3 floaty">
+        <div class="text-xs text-slate-500">التسجيل مفتوح</div>
+        <div class="font-extrabold text-brand-800">طلاباً ومعلمين</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ عن الأكاديمية ============ -->
+<section id="about" class="py-16 lg:py-20 bg-white">
+  <div class="max-w-5xl mx-auto px-4 text-center reveal">
+    <span class="text-gold-600 font-bold">عن الأكاديمية</span>
+    <h2 class="mt-2 text-3xl sm:text-4xl font-black text-brand-800">رسالتنا</h2>
+    <div class="mx-auto mt-4 w-24 h-1 rounded bg-gradient-to-l from-gold-500 to-brand-700"></div>
+    <p class="mt-8 text-lg text-slate-600 leading-[2.2]">
+      أكاديمية <strong class="text-brand-800">النور المبين</strong> لتحفيظ القرآن الكريم صرحٌ قرآنيٌّ لتحفيظ القرآن الكريم وتجويده لجميع الأعمار، على أيدي معلمين مجازين، مع متابعة فردية ومراجعة مستمرة حتى الإتقان.
+    </p>
+    <p class="mt-4 text-lg text-slate-600 leading-[2.2]">
+      نغرس حب القرآن في القلوب، ونبني جيلاً حافظاً لكتاب الله، عاملاً به، متخلقاً بأخلاقه.
+    </p>
+    <div class="mt-8 inline-block bg-gradient-to-l from-brand-800 to-brand-700 text-gold-200 font-extrabold text-xl rounded-2xl px-8 py-4 shadow-lg">
+      النور المبين... نورٌ يهدي القلوب
+    </div>
+  </div>
+</section>
+
+<!-- ============ المراحل الدراسية ============ -->
+<section id="stages" class="py-16 lg:py-20 bg-cream relative">
+  <div class="absolute inset-0 pattern opacity-50 pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-4">
+    <div class="text-center reveal">
+      <h2 class="text-3xl sm:text-4xl font-black text-brand-800">المراحل الدراسية</h2>
+      <div class="mx-auto mt-4 w-24 h-1 rounded bg-gradient-to-l from-gold-500 to-brand-700"></div>
+      <p class="mt-4 text-slate-600">حلقات قرآنية مناسبة لكل الأعمار، من الصغار حتى الكبار</p>
+    </div>
+
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <article class="reveal card-hover bg-white rounded-3xl overflow-hidden border border-gold-100 shadow-md">
+        <div class="h-32 bg-gradient-to-br from-gold-400 to-gold-600 grid place-items-center text-white"><span data-icon="child" class="w-16 h-16"></span></div>
+        <div class="p-6 text-center">
+          <h3 class="font-extrabold text-xl text-brand-800">مرحلة الأطفال</h3>
+          <p class="mt-2 text-slate-600 text-sm leading-relaxed">تأسيس في القراءة الصحيحة وحفظ قصار السور بأساليب محببة تناسب الصغار.</p>
+        </div>
+      </article>
+      <article class="reveal card-hover bg-white rounded-3xl overflow-hidden border border-gold-100 shadow-md">
+        <div class="h-32 bg-gradient-to-br from-brand-500 to-brand-700 grid place-items-center text-white"><span data-icon="book" class="w-16 h-16"></span></div>
+        <div class="p-6 text-center">
+          <h3 class="font-extrabold text-xl text-brand-800">مرحلة الناشئة</h3>
+          <p class="mt-2 text-slate-600 text-sm leading-relaxed">حفظ منتظم مع إتقان أحكام التجويد وتثبيت المحفوظ بالمراجعة المستمرة.</p>
+        </div>
+      </article>
+      <article class="reveal card-hover bg-white rounded-3xl overflow-hidden border border-gold-100 shadow-md">
+        <div class="h-32 bg-gradient-to-br from-brand-700 to-brand-900 grid place-items-center text-white"><span data-icon="star" class="w-16 h-16"></span></div>
+        <div class="p-6 text-center">
+          <h3 class="font-extrabold text-xl text-brand-800">مرحلة الشباب</h3>
+          <p class="mt-2 text-slate-600 text-sm leading-relaxed">برامج حفظ مكثفة ومتقنة، مع التهيئة للحصول على الإجازة بالسند المتصل.</p>
+        </div>
+      </article>
+      <article class="reveal card-hover bg-white rounded-3xl overflow-hidden border border-gold-100 shadow-md">
+        <div class="h-32 bg-gradient-to-br from-gold-500 to-brand-800 grid place-items-center text-white"><span data-icon="users" class="w-16 h-16"></span></div>
+        <div class="p-6 text-center">
+          <h3 class="font-extrabold text-xl text-brand-800">مرحلة الكبار</h3>
+          <p class="mt-2 text-slate-600 text-sm leading-relaxed">حلقات مرنة للرجال والنساء لتصحيح التلاوة والحفظ والمراجعة بما يناسب أوقاتهم.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ لماذا النور المبين ============ -->
+<section id="why" class="py-16 lg:py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center reveal">
+      <h2 class="text-3xl sm:text-4xl font-black text-brand-800">لماذا أكاديمية النور المبين؟</h2>
+      <div class="mx-auto mt-4 w-24 h-1 rounded bg-gradient-to-l from-gold-500 to-brand-700"></div>
+      <p class="mt-4 text-slate-600">ست مزايا تجعلنا خيارك الأمثل لحفظ كتاب الله</p>
+    </div>
+
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="reveal card-hover flex gap-4 bg-cream rounded-2xl p-6 border border-gold-100">
+        <div class="shrink-0 w-14 h-14 rounded-2xl bg-brand-800 text-gold-300 grid place-items-center"><span data-icon="badge" class="w-7 h-7"></span></div>
+        <div><h3 class="font-extrabold text-brand-800 text-lg">تعليم على يد مجازين</h3><p class="mt-1 text-slate-600 text-sm leading-relaxed">يتولى التدريس معلمون مجازون في القرآن الكريم وتجويده.</p></div>
+      </div>
+      <div class="reveal card-hover flex gap-4 bg-cream rounded-2xl p-6 border border-gold-100">
+        <div class="shrink-0 w-14 h-14 rounded-2xl bg-brand-800 text-gold-300 grid place-items-center"><span data-icon="user" class="w-7 h-7"></span></div>
+        <div><h3 class="font-extrabold text-brand-800 text-lg">متابعة فردية</h3><p class="mt-1 text-slate-600 text-sm leading-relaxed">خطة حفظ خاصة بكل طالب تراعي قدراته ومستواه وتقدمه.</p></div>
+      </div>
+      <div class="reveal card-hover flex gap-4 bg-cream rounded-2xl p-6 border border-gold-100">
+        <div class="shrink-0 w-14 h-14 rounded-2xl bg-brand-800 text-gold-300 grid place-items-center"><span data-icon="repeat" class="w-7 h-7"></span></div>
+        <div><h3 class="font-extrabold text-brand-800 text-lg">مراجعة مستمرة</h3><p class="mt-1 text-slate-600 text-sm leading-relaxed">برنامج مراجعة دوري لتثبيت المحفوظ حتى الإتقان التام.</p></div>
+      </div>
+      <div class="reveal card-hover flex gap-4 bg-cream rounded-2xl p-6 border border-gold-100">
+        <div class="shrink-0 w-14 h-14 rounded-2xl bg-brand-800 text-gold-300 grid place-items-center"><span data-icon="mic" class="w-7 h-7"></span></div>
+        <div><h3 class="font-extrabold text-brand-800 text-lg">تجويد وإتقان</h3><p class="mt-1 text-slate-600 text-sm leading-relaxed">تعليم أحكام التلاوة والتجويد وتصحيح المخارج والصفات.</p></div>
+      </div>
+      <div class="reveal card-hover flex gap-4 bg-cream rounded-2xl p-6 border border-gold-100">
+        <div class="shrink-0 w-14 h-14 rounded-2xl bg-brand-800 text-gold-300 grid place-items-center"><span data-icon="heart" class="w-7 h-7"></span></div>
+        <div><h3 class="font-extrabold text-brand-800 text-lg">بيئة إيمانية تربوية</h3><p class="mt-1 text-slate-600 text-sm leading-relaxed">نغرس القيم والأخلاق القرآنية إلى جانب الحفظ والتلاوة.</p></div>
+      </div>
+      <div class="reveal card-hover flex gap-4 bg-cream rounded-2xl p-6 border border-gold-100">
+        <div class="shrink-0 w-14 h-14 rounded-2xl bg-brand-800 text-gold-300 grid place-items-center"><span data-icon="globe" class="w-7 h-7"></span></div>
+        <div><h3 class="font-extrabold text-brand-800 text-lg">تواصل مع أولياء الأمور</h3><p class="mt-1 text-slate-600 text-sm leading-relaxed">تقارير دورية وتواصل مستمر لمتابعة مستوى الطالب وتقدمه.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ انضم إلينا ============ -->
+<section id="join" class="relative py-14 bg-gradient-to-l from-brand-900 via-brand-800 to-brand-900 text-white overflow-hidden">
+  <div class="absolute inset-0 geo opacity-60"></div>
+  <div class="relative max-w-5xl mx-auto px-4 text-center reveal">
+    <h2 class="text-3xl sm:text-4xl font-black text-gold-300">انضم إلى أسرة النور المبين</h2>
+    <p class="mt-3 text-white/80 max-w-2xl mx-auto leading-loose">أكاديمية ناشئة بدأت رحلتها لخدمة كتاب الله. نرحب بالطلاب من جميع الأعمار، وبالمعلمين والمعلمات الراغبين في المشاركة في التدريس.</p>
+    <div class="mt-8 grid sm:grid-cols-2 gap-5 text-right">
+      <div class="bg-white/10 backdrop-blur border border-white/15 rounded-3xl p-6">
+        <div class="w-14 h-14 rounded-2xl bg-gold-500 text-brand-950 grid place-items-center mb-4"><span data-icon="book" class="w-7 h-7"></span></div>
+        <h3 class="font-extrabold text-xl">أريد أن أحفظ القرآن</h3>
+        <p class="mt-2 text-sm text-white/75 leading-relaxed">سجّل الآن في الحلقة المناسبة لعمرك ومستواك.</p>
+        <a href="#contact" data-mode-link="student" class="mt-5 inline-block bg-gold-500 hover:bg-gold-400 text-brand-950 font-extrabold rounded-xl px-6 py-2.5 transition">تسجيل طالب</a>
+      </div>
+      <div class="bg-white/10 backdrop-blur border border-white/15 rounded-3xl p-6">
+        <div class="w-14 h-14 rounded-2xl bg-gold-500 text-brand-950 grid place-items-center mb-4"><span data-icon="badge" class="w-7 h-7"></span></div>
+        <h3 class="font-extrabold text-xl">أريد أن أُعلّم القرآن</h3>
+        <p class="mt-2 text-sm text-white/75 leading-relaxed">إن كنت معلماً أو معلمة للقرآن الكريم، يسعدنا انضمامك إلينا.</p>
+        <a href="#contact" data-mode-link="teacher" class="mt-5 inline-block border-2 border-gold-400 text-gold-300 hover:bg-gold-400 hover:text-brand-950 font-extrabold rounded-xl px-6 py-2.5 transition">انضم كمعلم</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ الأخبار والأنشطة ============ -->
+<section id="news" class="py-16 lg:py-20 bg-cream">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center reveal">
+      <h2 class="text-3xl sm:text-4xl font-black text-brand-800">أخبار وأنشطة الأكاديمية</h2>
+      <div class="mx-auto mt-4 w-24 h-1 rounded bg-gradient-to-l from-gold-500 to-brand-700"></div>
+      <p class="mt-4 text-slate-600">تابع آخر أخبار الأكاديمية وإعلاناتها</p>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <article class="reveal card-hover bg-white rounded-3xl overflow-hidden border border-gold-100 shadow-md">
+        <div class="h-44 bg-gradient-to-br from-brand-700 to-brand-900 relative grid place-items-center text-gold-300"><div class="absolute inset-0 geo opacity-60"></div><span data-icon="trophy" class="w-16 h-16 relative"></span></div>
+        <div class="p-6">
+          <time class="text-xs font-bold text-gold-600">خبر جديد</time>
+          <h3 class="mt-2 font-extrabold text-lg text-brand-800">انطلاقة أكاديمية النور المبين</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">بدأت الأكاديمية مسيرتها لتحفيظ القرآن الكريم وتجويده لجميع الأعمار، نسأل الله القبول والتوفيق.</p>
+        </div>
+      </article>
+      <article class="reveal card-hover bg-white rounded-3xl overflow-hidden border border-gold-100 shadow-md">
+        <div class="h-44 bg-gradient-to-br from-gold-500 to-gold-700 relative grid place-items-center text-white"><div class="absolute inset-0 geo opacity-60"></div><span data-icon="book" class="w-16 h-16 relative"></span></div>
+        <div class="p-6">
+          <time class="text-xs font-bold text-gold-600">إعلان</time>
+          <h3 class="mt-2 font-extrabold text-lg text-brand-800">باب التسجيل للمعلمين مفتوح</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">ندعو المعلمين والمعلمات للانضمام إلى هيئة التدريس عبر نموذج التسجيل أدناه.</p>
+        </div>
+      </article>
+      <article class="reveal card-hover bg-white rounded-3xl overflow-hidden border border-gold-100 shadow-md">
+        <div class="h-44 bg-gradient-to-br from-brand-500 to-brand-800 relative grid place-items-center text-white"><div class="absolute inset-0 geo opacity-60"></div><span data-icon="users" class="w-16 h-16 relative"></span></div>
+        <div class="p-6">
+          <time class="text-xs font-bold text-gold-600">إعلان</time>
+          <h3 class="mt-2 font-extrabold text-lg text-brand-800">التسجيل مفتوح للطلاب</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">انضم الآن إلى حلقات الحفظ والتجويد للأطفال والناشئة والشباب والكبار.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ التواصل والتسجيل ============ -->
+<section id="contact" class="py-16 lg:py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center reveal">
+      <h2 class="text-3xl sm:text-4xl font-black text-brand-800">التسجيل والقبول</h2>
+      <div class="mx-auto mt-4 w-24 h-1 rounded bg-gradient-to-l from-gold-500 to-brand-700"></div>
+      <p class="mt-4 text-slate-600">سجّل كطالب أو كمعلم، وسنتواصل معك عبر الواتساب لإكمال التسجيل</p>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-5 gap-8">
+      <form id="regForm" class="reveal lg:col-span-3 bg-cream border border-gold-100 rounded-3xl p-6 sm:p-8 shadow-md space-y-5">
+        <div class="grid grid-cols-2 gap-2 bg-white border border-gold-100 rounded-2xl p-1.5">
+          <button type="button" data-mode="student" class="mode-btn rounded-xl py-2.5 font-extrabold transition">تسجيل طالب</button>
+          <button type="button" data-mode="teacher" class="mode-btn rounded-xl py-2.5 font-extrabold transition">تسجيل معلم / معلمة</button>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <label class="block"><span id="nameLabel" class="block text-sm font-bold text-brand-800 mb-1.5">اسم الطالب</span>
+            <input name="name" required class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold-400" placeholder="الاسم الكامل"></label>
+          <label class="block"><span class="block text-sm font-bold text-brand-800 mb-1.5">رقم الهاتف / واتساب</span>
+            <input name="phone" required inputmode="tel" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold-400 text-right" placeholder="+249 ..."></label>
+        </div>
+        <div id="studentFields" class="grid sm:grid-cols-2 gap-5">
+          <label class="block"><span class="block text-sm font-bold text-brand-800 mb-1.5">المرحلة</span>
+            <select name="stage" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold-400"><option>مرحلة الأطفال</option><option>مرحلة الناشئة</option><option>مرحلة الشباب</option><option>مرحلة الكبار</option></select></label>
+          <label class="block"><span class="block text-sm font-bold text-brand-800 mb-1.5">العمر</span>
+            <input name="age" type="number" min="3" max="99" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold-400" placeholder="العمر"></label>
+        </div>
+        <div id="teacherFields" class="hidden sm:grid-cols-2 gap-5">
+          <label class="block"><span class="block text-sm font-bold text-brand-800 mb-1.5">المؤهل القرآني</span>
+            <select name="qual" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold-400"><option>إجازة بالسند المتصل</option><option>حافظ للقرآن كاملاً</option><option>حافظ لأجزاء من القرآن</option><option>دارس للتجويد</option></select></label>
+          <label class="block"><span class="block text-sm font-bold text-brand-800 mb-1.5">سنوات الخبرة في التدريس</span>
+            <input name="exp" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold-400" placeholder="مثال: 3 سنوات"></label>
+          <label class="block sm:col-span-2"><span class="block text-sm font-bold text-brand-800 mb-1.5">الأوقات المناسبة للتدريس</span>
+            <input name="times" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold-400" placeholder="مثال: بعد العصر، عطلة نهاية الأسبوع..."></label>
+        </div>
+        <label class="block"><span class="block text-sm font-bold text-brand-800 mb-1.5">ملاحظات (اختياري)</span>
+          <textarea name="note" rows="3" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold-400" placeholder="أي معلومات تودّ إضافتها..."></textarea></label>
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-brand-800 hover:bg-brand-700 text-white font-extrabold rounded-xl px-6 py-3.5 transition shadow-lg">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 003.4 17.3L2 22l4.8-1.3A11 11 0 1020.5 3.5zM12 20a9 9 0 01-4.6-1.3l-.3-.2-2.8.8.8-2.7-.2-.3A9 9 0 1112 20zm5-6.7c-.3-.1-1.6-.8-1.9-.9s-.4-.1-.6.1-.7.9-.8 1-.3.2-.6 0a7.3 7.3 0 01-3.6-3.1c-.3-.5.3-.5.8-1.5.1-.2 0-.3 0-.5l-.9-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>
+          إرسال الطلب عبر الواتساب
+        </button>
+      </form>
+
+      <div class="reveal lg:col-span-2 space-y-5">
+        <div class="bg-gradient-to-br from-brand-800 to-brand-900 text-white rounded-3xl p-7 shadow-xl relative overflow-hidden">
+          <div class="absolute inset-0 geo opacity-60"></div>
+          <div class="relative">
+            <h3 class="font-extrabold text-xl text-gold-300">تواصل معنا مباشرة</h3>
+            <p class="mt-2 text-white/80 text-sm leading-relaxed">يسعدنا استقبال استفساراتكم وتسجيل الطلاب وانضمام المعلمين في أي وقت.</p>
+            <a href="tel:+249968318215" dir="ltr" class="mt-5 flex items-center justify-end gap-3 bg-white/10 hover:bg-white/20 rounded-xl px-4 py-3 font-bold transition">
+              +249 96 831 8215
+              <span data-icon="phone" class="w-5 h-5 text-gold-300"></span>
+            </a>
+            <a href="https://wa.me/249968318215" target="_blank" rel="noopener" class="mt-3 flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-400 text-brand-950 rounded-xl px-4 py-3 font-extrabold transition">
+              تواصل عبر الواتساب
+            </a>
+          </div>
+        </div>
+        <div class="bg-cream border border-gold-100 rounded-3xl p-6 text-center">
+          <img src="logo.png" alt="شعار الأكاديمية" class="mx-auto h-28 object-contain">
+          <p class="mt-3 text-sm text-slate-600">النور المبين... نورٌ يهدي القلوب</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ الفوتر ============ -->
+<footer class="bg-brand-950 text-white/80">
+  <div class="max-w-7xl mx-auto px-4 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div>
+      <img src="logo.png" alt="شعار أكاديمية النور المبين" class="h-24 w-24 object-contain bg-white rounded-2xl p-1.5">
+      <h4 class="mt-4 font-extrabold text-gold-300 text-lg">أكاديمية النور المبين</h4>
+      <p class="mt-2 text-sm leading-relaxed">صرحٌ قرآنيٌّ لتحفيظ القرآن الكريم وتجويده لجميع الأعمار، على أيدي معلمين مجازين.</p>
+    </div>
+    <div>
+      <h4 class="font-extrabold text-white mb-4">روابط سريعة</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#home" class="hover:text-gold-300">الرئيسية</a></li>
+        <li><a href="#about" class="hover:text-gold-300">عن الأكاديمية</a></li>
+        <li><a href="#stages" class="hover:text-gold-300">المراحل الدراسية</a></li>
+        <li><a href="#why" class="hover:text-gold-300">لماذا النور المبين</a></li>
+        <li><a href="#news" class="hover:text-gold-300">الأخبار والأنشطة</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-extrabold text-white mb-4">اتصل بنا</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="tel:+249968318215" dir="ltr" class="inline-flex items-center gap-2 hover:text-gold-300"><span data-icon="phone" class="w-4 h-4 text-gold-400"></span> +249 96 831 8215</a></li>
+        <li><a href="https://wa.me/249968318215" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-gold-300"><span data-icon="chat" class="w-4 h-4 text-gold-400"></span> واتساب</a></li>
+        <li><a href="#contact" data-register class="inline-block mt-2 bg-gold-500 hover:bg-gold-400 text-brand-950 font-bold rounded-lg px-4 py-2">التسجيل والقبول</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-extrabold text-white mb-4">موقعنا على الخريطة</h4>
+      <!-- لتفعيل الخريطة: ضع رابط Google Maps Embed الخاص بموقعكم في src بدلاً من الرابط الحالي -->
+      <div class="rounded-2xl overflow-hidden border border-white/10 bg-brand-900 h-40 relative">
+        <iframe id="mapFrame" title="موقع الأكاديمية" loading="lazy" class="w-full h-full border-0"
+          src="https://www.google.com/maps?q=%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9+%D8%A7%D9%84%D9%86%D9%88%D8%B1+%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D9%86&output=embed"></iframe>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9+%D8%A7%D9%84%D9%86%D9%88%D8%B1+%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D9%86" target="_blank" rel="noopener" class="mt-2 inline-block text-sm text-gold-300 hover:underline">فتح في خرائط جوجل</a>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-5 text-center text-xs text-white/60">
+    جميع الحقوق محفوظة © <span id="year"></span> أكاديمية النور المبين لتحفيظ القرآن الكريم
+  </div>
+</footer>
+
+<!-- زر واتساب عائم -->
+<a href="https://wa.me/249968318215" target="_blank" rel="noopener" aria-label="واتساب"
+   class="fixed bottom-5 left-5 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white grid place-items-center shadow-xl hover:scale-110 transition">
+  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 003.4 17.3L2 22l4.8-1.3A11 11 0 1020.5 3.5zM12 20a9 9 0 01-4.6-1.3l-.3-.2-2.8.8.8-2.7-.2-.3A9 9 0 1112 20zm5-6.7c-.3-.1-1.6-.8-1.9-.9s-.4-.1-.6.1-.7.9-.8 1-.3.2-.6 0a7.3 7.3 0 01-3.6-3.1c-.3-.5.3-.5.8-1.5.1-.2 0-.3 0-.5l-.9-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
+<script>
+  // ===== أيقونات =====
+  const ICONS = {
+    check:'<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>',
+    phone:'<path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.3a1 1 0 01.95.68l1.2 3.6a1 1 0 01-.5 1.2l-1.6.9a11 11 0 005.3 5.3l.9-1.6a1 1 0 011.2-.5l3.6 1.2a1 1 0 01.68.95V19a2 2 0 01-2 2A16 16 0 013 5z"/>',
+    chat:'<path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m8-2a9 9 0 01-13.3 7.9L3 21l1.2-4.5A9 9 0 1121 12z"/>',
+    book:'<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.25v13m0-13C10.8 5.5 9.2 5 7.5 5S4.2 5.5 3 6.25v13C4.2 18.5 5.8 18 7.5 18s3.3.5 4.5 1.25m0-13C13.2 5.5 14.8 5 16.5 5c1.7 0 3.3.5 4.5 1.25v13C19.8 18.5 18.2 18 16.5 18c-1.7 0-3.3.5-4.5 1.25"/>',
+    child:'<circle cx="12" cy="7" r="3.2"/><path stroke-linecap="round" d="M5.5 20c.6-3.6 3-5.5 6.5-5.5s5.9 1.9 6.5 5.5M4 4l1.5 1.5M20 4l-1.5 1.5"/>',
+    star:'<path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    users:'<path stroke-linecap="round" stroke-linejoin="round" d="M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2m18 0v-2a4 4 0 00-3-3.9M16 4.1a4 4 0 010 7.8M10 11a4 4 0 100-8 4 4 0 000 8z"/>',
+    badge:'<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.6-1.9A12 12 0 0112 3a12 12 0 01-8.6 3.1A12 12 0 003 12c0 5.2 3.4 9.6 9 11 5.6-1.4 9-5.8 9-11 0-1.3-.1-2.6-.4-3.9z"/>',
+    user:'<path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM4 21a8 8 0 0116 0"/>',
+    repeat:'<path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 15A8 8 0 0019 13M18.4 9A8 8 0 005 11"/>',
+    mic:'<path stroke-linecap="round" stroke-linejoin="round" d="M12 14a3 3 0 003-3V6a3 3 0 10-6 0v5a3 3 0 003 3zm-7-3a7 7 0 0014 0M12 18v3"/>',
+    heart:'<path stroke-linecap="round" stroke-linejoin="round" d="M4.3 6.3a5 5 0 017.1 0l.6.6.6-.6a5 5 0 117.1 7.1L12 21l-7.7-7.6a5 5 0 010-7.1z"/>',
+    globe:'<path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',
+    trophy:'<path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/>'
+  };
+  document.querySelectorAll('[data-icon]').forEach(el => {
+    const p = ICONS[el.dataset.icon]; if (!p) return;
+    el.innerHTML = '<svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' + p + '</svg>';
+  });
+
+  // ===== القائمة في الجوال =====
+  const menuBtn = document.getElementById('menuBtn'), mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+  // ===== تمييز الرابط النشط =====
+  const links = document.querySelectorAll('.nav-link');
+  const sections = [...document.querySelectorAll('main section[id]')];
+  const spy = () => {
+    const y = window.scrollY + 140; let current = sections[0].id;
+    sections.forEach(s => { if (s.offsetTop <= y) current = s.id; });
+    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+  };
+  window.addEventListener('scroll', spy, { passive:true }); spy();
+
+  // ===== ظهور تدريجي + عدّاد الأرقام =====
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('show');
+      e.target.querySelectorAll('[data-count]').forEach(animateCount);
+      io.unobserve(e.target);
+    });
+  }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  function animateCount(el) {
+    const target = +el.dataset.count, dur = 1400, start = performance.now();
+    const tick = now => {
+      const t = Math.min((now - start) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  // ===== نموذج التسجيل: طالب / معلم =====
+  const form = document.getElementById('regForm');
+  const sF = document.getElementById('studentFields'), tF = document.getElementById('teacherFields');
+  let mode = 'student';
+  function setMode(m) {
+    mode = m;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+    sF.classList.toggle('hidden', m !== 'student'); sF.classList.toggle('grid', m === 'student');
+    tF.classList.toggle('hidden', m !== 'teacher'); tF.classList.toggle('grid', m === 'teacher');
+    document.getElementById('nameLabel').textContent = m === 'student' ? 'اسم الطالب' : 'اسم المعلم / المعلمة';
+  }
+  document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  document.querySelectorAll('[data-register]').forEach(a => a.addEventListener('click', () => setMode('student')));
+  document.querySelectorAll('[data-mode-link]').forEach(a => a.addEventListener('click', () => setMode(a.dataset.modeLink)));
+  setMode('student');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const L = ['السلام عليكم ورحمة الله وبركاته'];
+    if (mode === 'student') {
+      L.push('أرغب في التسجيل كطالب في أكاديمية النور المبين لتحفيظ القرآن الكريم.', '',
+        'الاسم: ' + f.get('name'), 'الهاتف: ' + f.get('phone'),
+        'المرحلة: ' + f.get('stage'), 'العمر: ' + (f.get('age') || '-'));
+    } else {
+      L.push('أرغب في الانضمام كمعلم/معلمة في أكاديمية النور المبين لتحفيظ القرآن الكريم.', '',
+        'الاسم: ' + f.get('name'), 'الهاتف: ' + f.get('phone'),
+        'المؤهل القرآني: ' + f.get('qual'), 'الخبرة: ' + (f.get('exp') || '-'),
+        'الأوقات المناسبة: ' + (f.get('times') || '-'));
+    }
+    L.push('ملاحظات: ' + (f.get('note') || '-'));
+    window.open('https://wa.me/249968318215?text=' + encodeURIComponent(L.join('\n')), '_blank');
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
